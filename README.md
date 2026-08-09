@@ -1,4 +1,4 @@
-Markdown
+
 # HR DATA ANALYSIS & SQL DOCUMENTATION
 
 ---
