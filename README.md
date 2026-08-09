@@ -1,4 +1,3 @@
-
 # HR DATA ANALYSIS & SQL DOCUMENTATION
 
 ---
@@ -16,12 +15,20 @@
 ---
 
 ## 1. Project Overview
-This project involves the end-to-end analysis of a company's workforce data using SQL for data processing and Power BI for visualization. The objective was to clean a raw HR dataset, extract meaningful demographic and performance metrics, and build a dashboard to identify trends in employee turnover, diversity, and geographic distribution.
+This project involves the end-to-end analysis of a company's workforce data using SQL for data processing and Power BI for visualization. The objective was to clean a raw HR dataset, extract meaningful demographic and performance metrics, and build an interactive dashboard to identify trends in employee turnover, diversity, and geographic distribution.
 
 ---
 
-## 2. Data Source & Database Setup
-* **Data Source:** HR Dataset (`Human Resources (1).csv`) containing over 22,000 employee records.
+## 2. Tools & Technologies Used
+* **Database Management System:** PostgreSQL (Data Cleaning, Transformation & Analysis)
+* **Data Visualization:** Power BI (Interactive Dashboard & KPI Reporting)
+* **Data Source Format:** CSV File (`Human Resources (1).csv`)
+* **Version Control & Hosting:** GitHub
+
+---
+
+## 3. Data Source & Database Setup
+* **Data Source:** HR Dataset containing over 22,000 employee records.
 * **Database Management System:** PostgreSQL
 * **Primary Table Name:** `hr`
 
@@ -45,7 +52,7 @@ CREATE TABLE hr (
 
 -- View initial table layout
 SELECT * FROM hr;
-3. Data Cleaning & Transformation
+4. Data Cleaning & Transformation
 SQL
 -- Step 2: Rename 'id' column to 'emp_id' and update data type
 ALTER TABLE hr
@@ -87,7 +94,7 @@ ADD COLUMN age INT;
 
 UPDATE hr
 SET age = EXTRACT(YEAR FROM AGE(birthdate));
-4. Key Analytical Queries
+5. Key Analytical Queries
 Demographic Analysis
 SQL
 -- Min and Max Age Verification
@@ -201,14 +208,14 @@ FROM (
 ) AS yearly
 GROUP BY year
 ORDER BY year;
-5. Key Findings & Insights
+6. Key Findings & Insights
 Demographics: The workforce predominantly spans age groups from 23 to 60. The majority of employees are based at headquarters (75%) compared to remote locations (25%).
 
 Turnover & Retention: The average length of employment for terminated staff is 10 years. Departments like Auditing and Research & Development exhibit higher turnover percentages requiring targeted retention strategies.
 
 Geographic Spread: The largest concentration of staff resides in Ohio, Pennsylvania, and Michigan.
 
-6. Reflection & Recommendations
+7. Reflection & Recommendations
 SQL Techniques Learned: Applied CASE statements for date cleaning, EXTRACT and AGE functions for demographic calculations, and UNION ALL for calculating yearly net changes in headcount.
 
 Future Work: Consider normalizing the single flat table into a Star Schema with separate dimension tables (e.g., dim_employee, dim_department, dim_location) to optimize database scalability and performance.
